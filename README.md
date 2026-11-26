@@ -1,75 +1,33 @@
-# React + TypeScript + Vite
+# NOA LEVI PHOTOGRAPHY
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+תשתית אתר המבוססת על React, TypeScript ו־Vite, עם React Router ו־Supabase.
 
-Currently, two official plugins are available:
+## פיתוח מקומי
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. התקינו Node.js 20 ומעלה.
+2. העתיקו את `.env.example` לקובץ `.env.local`.
+3. הגדירו ב־`.env.local` את כתובת פרויקט Supabase ואת ה־publishable key שלו.
+4. הריצו:
 
-## React Compiler
+   ```sh
+   npm install
+   npm run dev
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+חיבור Supabase נוצר לפי דרישה; לכן האפליקציה יכולה להיטען גם לפני הגדרת משתני הסביבה. יש להשתמש בצד הלקוח רק ב־publishable key. לעולם אין להוסיף `service_role` או מפתחות סודיים למשתני `VITE_*`.
 
-## Expanding the ESLint configuration
+## בדיקות ובנייה
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm run build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## פרסום ב־Cloudflare Pages
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Framework preset: **Vite**
+- Build command: `npm run build`
+- Build output directory: `dist`
+- הגדירו ב־Cloudflare Pages את `VITE_SUPABASE_URL` ואת `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+הקובץ `public/_redirects` מנתב בקשות לנתיבי SPA חזרה ל־`index.html`, כדי שרענון של נתיב React Router יעבוד בפריסה.
